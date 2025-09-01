@@ -1,0 +1,15 @@
+.contacts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background-color: #f4f6f8;
+  border-bottom: 2px solid #ccc;
+  border-radius: 8px;
+}
+
+.contacts-header h2 {
+  margin: 0;
+  font-size: 50px;
+  color: #333;
+}

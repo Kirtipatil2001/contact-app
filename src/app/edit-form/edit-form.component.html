@@ -1,0 +1,22 @@
+<div class="backdrop" (click)="onCancel()"></div>
+<dialog open>
+  <h3>Edit Contact</h3>
+  <form (ngSubmit)="onSubmit()" > <!--#contactForm="ngForm"-->
+  <div>
+    <label for="name">Name:</label>
+    <input type="name" id="name" name="name" [(ngModel)]="contacts" #required />
+  </div>
+
+  <div>
+    <label for="contact">Contact Number:</label>
+    <input type="contact"  id="contact" name="contact" [(ngModel)]="contacts" #required/>
+  </div>
+
+<div class="actions">
+  <button type="submit">Update Contact</button>
+  <button type="submit" (click)="onSubmit()">Cancel</button>
+</div>
+
+</form>
+
+</dialog>

@@ -1,0 +1,54 @@
+
+@if (isEditContact)
+{
+  <app-edit-form></app-edit-form>
+}
+
+ <div class="contacts-header">
+  <button class="btn btn-success" (click)="createForm()">
+    <i class="fas fa-plus-circle"></i> <span>ADD</span>
+  </button>
+</div>
+
+<!-- Add Form -->
+
+<div *ngIf="showAddForm" class="add-form">
+  <form (ngSubmit)="addContact()">
+<label>
+      Name:
+      <input [(ngModel)]="newContact.name" name="name" required />
+</label>
+    <br />
+<label>
+      Contact:
+      <input [(ngModel)]="newContact.contact" name="contact"  required  required pattern="[0-9]{10}"/>
+</label>
+    <br />
+
+    <button type="submit" class="btn btn-primary" (click)="addContact()">Add</button>
+    <button type="button" class="btn btn-secondary" (click)="createForm()">Cancel</button>
+
+  </form>
+</div>
+<ul class="edit">
+  @for (contact of contacts; track contacts){
+  <li>
+    <span> {{ contact.name }}</span>
+    <span>{{ contact.contact }}</span>
+    <button class="btn btn-primary" >
+      <span (click)="onEdit()">Edit</span>
+  </button>
+
+    <button class="btn btn-danger mx-2" (click)="deleteContact(contact.id)">
+      <span>Delete</span>
+    </button>
+  </li>
+}
+</ul>
+
+
+
+
+
+
+
